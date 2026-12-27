@@ -53,9 +53,12 @@ The script will:
    install it along with Polonium Smooth Movement
 4. Turn on Polonium, Smooth Movement, Rounded Corners and Scale, and turn off the
    original Geometry Change (Smooth Movement replaces it)
-5. Set Rounded Corners to a 10 px radius, round tiled windows, keep maximized windows
-   square, and turn its own outline off (Polonium draws the focus border)
-6. Offer to restart KWin
+5. Offer to restart KWin
+
+Polonium Effects configures Rounded Corners itself each time it starts: the corner
+radius comes from Polonium's *Corner Radius* setting, tiled windows are rounded,
+maximized windows stay square, and Rounded Corners' own outline is off (Polonium draws
+the focus border).
 
 **Restart KWin, or log out and back in, after installing.** KWin keeps scripts cached
 in memory, so turning Polonium off and on in settings does not load a new version.
@@ -75,8 +78,9 @@ Run the script again to update.
 - Smooth Movement duration and Rounded Corners details: System Settings → Window
   Management → Desktop Effects.
 
-If you change the Rounded Corners radius, set the same value as the focus border's
-corner radius so the two line up.
+The corner radius is set in Polonium Effects (*Corner Radius*), which applies it to
+both the windows and the focus border. Changes made in Rounded Corners' own settings
+are overwritten the next time Polonium starts.
 
 ## Uninstall
 
@@ -90,6 +94,7 @@ Then restart KWin or log out.
 
 ## Credits
 
+- Codrax: idea, design and testing of this setup, the Polonium fork and Polonium Effects
 - Polonium by Vaughan Milliman (MIT)
 - Geometry Change by Peter Fajdiga (GPLv3); Polonium Smooth Movement is a modified copy
 - KDE Rounded Corners by Matin Lotfaliei

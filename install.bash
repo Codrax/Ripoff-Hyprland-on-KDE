@@ -70,19 +70,8 @@ kw Plugins scaleEnabled true
 # Smooth Movement is a fork of Geometry Change, never run both
 kw Plugins kwin4_effect_geometry_changeEnabled false
 
-# Rounded Corners: round tiled windows too, square when maximized,
-# no outline of its own (Polonium draws the focus border)
-kw Round-Corners Size 10
-kw Round-Corners InactiveCornerRadius 10
-kw Round-Corners DisableRoundTile false
-kw Round-Corners DisableOutlineTile true
-kw Round-Corners DisableRoundMaximize true
-kw Round-Corners OutlineThickness 0
-kw Round-Corners InactiveOutlineThickness 0
-kw Round-Corners SecondOutlineThickness 0
-kw Round-Corners InactiveSecondOutlineThickness 0
-
-# Polonium Effects (these are also the defaults, written so they show in settings)
+# Polonium Effects (these are also the defaults, written so they show in settings).
+# Polonium sets the Rounded Corners radius and options itself from FocusBorderRadius.
 kw Script-polonium FocusBorder true
 kw Script-polonium FocusBorderAnimate true
 kw Script-polonium FocusBorderWidth 3
