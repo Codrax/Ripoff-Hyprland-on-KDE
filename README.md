@@ -1,5 +1,8 @@
-# Ripoff Hyprland on KDE
+# BrokeMan's Hyprland (for KDE)
+Yeah I made this with claude, but kde tiling manager bugged to much.
 
+
+# Claude yap:
 Hyprland-style tiling and animations on KDE Plasma 6 (Wayland), built from KWin
 scripts and effects. You keep Plasma, its panels and its settings.
 
