@@ -1,0 +1,93 @@
+# Ripoff Hyprland on KDE
+
+Hyprland-style tiling and animations on KDE Plasma 6 (Wayland), built from KWin
+scripts and effects. You keep Plasma, its panels and its settings.
+
+What you get:
+
+- **Automatic tiling** with [Polonium](https://github.com/Codrax/polonium/tree/fixes)
+  (fork of [zeroxoneafour/polonium](https://github.com/zeroxoneafour/polonium))
+- **Animated focus border**: a rounded border around the focused window. When you
+  switch windows it fades, glides to the new window and fades back in. Hidden for
+  maximized and fullscreen windows.
+- **Smooth movement**: windows glide to their new spot when the layout changes
+  (Polonium Smooth Movement, a fork of
+  [Geometry Change](https://github.com/peterfajdiga/kwin4_effect_geometry_change)
+  by Peter Fajdiga)
+- **Rounded corners** on all windows except maximized ones
+  ([KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) by
+  Matin Lotfaliei)
+- **Open animation**: new windows fade in and grow into place (KWin's built-in Scale
+  effect)
+- **Double-tap swap**: tap Meta+Arrow to focus the window in that direction; tap it
+  again quickly to swap the two windows
+- Windows go back to the same spot after you minimize, maximize or fullscreen them
+- Popups and dialogs float without leaving a gap in the layout
+- **Ignore Processes** filter, e.g. `steam`
+
+Every part has its own on/off switch.
+
+## Requirements
+
+- Arch-based distro (Arch, CachyOS, EndeavourOS, ...)
+- KDE Plasma 6 on Wayland
+- An AUR helper: `paru` or `yay`
+
+## Install
+
+```bash
+git clone https://github.com/Codrax/Ripoff-Hyperland-on-KDE.git
+cd Ripoff-Hyperland-on-KDE
+bash install.bash
+```
+
+The script will:
+
+1. Install build tools (`git`, `base-devel`, `zip`, `nodejs`, `npm`, `kpackage`) with pacman
+2. Install `kwin-effect-rounded-corners-git` from the AUR. It is compiled against your
+   KWin, because prebuilt copies often target a different KWin version and won't load.
+3. Clone the Polonium fork into `~/.local/src/ripoff-hyprland-on-kde`, then build and
+   install it along with Polonium Smooth Movement
+4. Turn on Polonium, Smooth Movement, Rounded Corners and Scale, and turn off the
+   original Geometry Change (Smooth Movement replaces it)
+5. Set Rounded Corners to a 10 px radius, round tiled windows, keep maximized windows
+   square, and turn its own outline off (Polonium draws the focus border)
+6. Offer to restart KWin
+
+**Restart KWin, or log out and back in, after installing.** KWin keeps scripts cached
+in memory, so turning Polonium off and on in settings does not load a new version.
+`kwin_wayland --replace &` restarts KWin without logging out, but apps running
+through XWayland will close.
+
+Run the script again to update.
+
+## Settings
+
+- **Polonium Effects**: System Settings → Window Management → KWin Scripts → Polonium
+  → configure → *Polonium Effects* tab. Switches for the focus border, border
+  animation, smooth movement, rounded corners and open animation, plus the border's
+  width, color, corner radius and animation duration.
+- **Double-tap time**: *General* tab → Double Tap Delay (0 turns swapping off).
+- **Ignore Processes**: *Filters* tab.
+- Smooth Movement duration and Rounded Corners details: System Settings → Window
+  Management → Desktop Effects.
+
+If you change the Rounded Corners radius, set the same value as the focus border's
+corner radius so the two line up.
+
+## Uninstall
+
+```bash
+kpackagetool6 -t KWin/Script -r polonium
+kpackagetool6 -t KWin/Effect -r polonium_smooth_movement
+sudo pacman -R kwin-effect-rounded-corners-git
+```
+
+Then restart KWin or log out.
+
+## Credits
+
+- Polonium by Vaughan Milliman (MIT)
+- Geometry Change by Peter Fajdiga (GPLv3); Polonium Smooth Movement is a modified copy
+- KDE Rounded Corners by Matin Lotfaliei
+- Changes and this installer written with Claude (Anthropic)
