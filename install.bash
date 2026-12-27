@@ -60,28 +60,35 @@ info "Installing Polonium Smooth Movement"
 make -C "$SRC_DIR" effects
 
 # --- configuration --------------------------------------------------------
+# Only settings that aren't set yet are written, so running this again to update keeps
+# whatever you changed in settings.
 info "Enabling Polonium and effects"
 kw() { kwriteconfig6 --file kwinrc --group "$1" --key "$2" "$3"; }
+kw_default() {
+    if [[ -z "$(kreadconfig6 --file kwinrc --group "$1" --key "$2")" ]]; then
+        kw "$1" "$2" "$3"
+    fi
+}
 
 kw Plugins poloniumEnabled true
-kw Plugins polonium_smooth_movementEnabled true
-kw Plugins kwin4_effect_shapecornersEnabled true
-kw Plugins scaleEnabled true
+kw_default Plugins polonium_smooth_movementEnabled true
+kw_default Plugins kwin4_effect_shapecornersEnabled true
+kw_default Plugins scaleEnabled true
 # Smooth Movement is a fork of Geometry Change, never run both
-kw Plugins kwin4_effect_geometry_changeEnabled false
+kw_default Plugins kwin4_effect_geometry_changeEnabled false
 
 # Polonium Effects (these are also the defaults, written so they show in settings).
 # Polonium sets the Rounded Corners radius and options itself from FocusBorderRadius.
-kw Script-polonium FocusBorder true
-kw Script-polonium FocusBorderAnimate true
-kw Script-polonium FocusBorderWidth 3
-kw Script-polonium FocusBorderColor "#3daee9"
-kw Script-polonium FocusBorderRadius 10
-kw Script-polonium FocusBorderDuration 250
-kw Script-polonium EffectSmoothMovement true
-kw Script-polonium EffectRoundedCorners true
-kw Script-polonium EffectOpenAnimation true
-kw Script-polonium DoubleTapDelay 250
+kw_default Script-polonium FocusBorder true
+kw_default Script-polonium FocusBorderAnimate true
+kw_default Script-polonium FocusBorderWidth 3
+kw_default Script-polonium FocusBorderColor "#3daee9"
+kw_default Script-polonium FocusBorderRadius 10
+kw_default Script-polonium FocusBorderDuration 250
+kw_default Script-polonium EffectSmoothMovement true
+kw_default Script-polonium EffectRoundedCorners true
+kw_default Script-polonium EffectOpenAnimation true
+kw_default Script-polonium DoubleTapDelay 250
 
 # --- apply ----------------------------------------------------------------
 info "Done."
