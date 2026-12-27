@@ -1,5 +1,5 @@
 # BrokeMan's Hyprland (for KDE)
-Yeah I made this with claude, but kde tiling manager bugged to much.
+Yeah I made this with claude, but the KDE tiling managers available bugged me too much.
 
 
 # Claude yap:
