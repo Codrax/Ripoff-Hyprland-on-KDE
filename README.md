@@ -57,11 +57,13 @@ The script will:
 
 Polonium Effects configures Rounded Corners itself each time it starts: the corner
 radius comes from Polonium's *Corner Radius* setting, tiled windows are rounded,
-maximized windows stay square, and Rounded Corners' own outline is off (Polonium draws
-the focus border).
+maximized windows stay square, Rounded Corners' own outline is off (Polonium draws
+the focus border), and it draws rounded shadows (the window decoration's square shadow
+would leave a visible square at each rounded corner).
 
 **Restart KWin, or log out and back in, after installing.** KWin keeps scripts cached
 in memory, so turning Polonium off and on in settings does not load a new version.
+After that, Polonium's settings apply as soon as you press Apply.
 `kwin_wayland --replace &` restarts KWin without logging out, but apps running
 through XWayland will close.
 
