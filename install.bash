@@ -40,7 +40,14 @@ info "Installing Rounded Corners (built against your KWin)"
 if pacman -Q kwin-effect-rounded-corners >/dev/null 2>&1; then
     warn "Replacing the prebuilt kwin-effect-rounded-corners package: prebuilt copies often target a different KWin version and fail to load."
 fi
-"$AUR" -S --needed kwin-effect-rounded-corners-git
+# it's a KWin plugin, so it must be rebuilt when KWin updates: rebuild it whenever the
+# running KWin can't load the installed copy
+if pacman -Q kwin-effect-rounded-corners-git >/dev/null 2>&1 &&
+    qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.listOfEffects 2>/dev/null | grep -qx kwin4_effect_shapecorners; then
+    info "Rounded Corners is installed and loads in this KWin"
+else
+    "$AUR" -S kwin-effect-rounded-corners-git
+fi
 
 # --- polonium -------------------------------------------------------------
 info "Fetching Polonium into $SRC_DIR"
@@ -89,6 +96,53 @@ kw_default Script-polonium EffectSmoothMovement true
 kw_default Script-polonium EffectRoundedCorners true
 kw_default Script-polonium EffectOpenAnimation true
 kw_default Script-polonium DoubleTapDelay 250
+
+# --- shortcuts ------------------------------------------------------------
+# Polonium uses Meta+arrows to focus (double tap swaps) and Meta+Alt+arrows to resize.
+# Shortcuts you changed yourself are left alone: only ones still on their default move.
+info "Setting shortcuts"
+META=$((0x10000000)) ALT=$((0x08000000))
+LEFT=$((0x01000012)) UP=$((0x01000013)) RIGHT=$((0x01000014)) DOWN=$((0x01000015))
+ga() { busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel "$@"; }
+# set <action> <description> <key or empty>, only if the action is still on its default
+set_shortcut() {
+    local id=(4 kwin "$1" KWin "$2") current default
+    current=$(ga shortcutKeys as "${id[@]}" 2>/dev/null) || return 0
+    default=$(ga defaultShortcutKeys as "${id[@]}" 2>/dev/null) || return 0
+    # not registered yet: Polonium registers it with its new default when it loads
+    [[ "$default" == "a(ai) 0" && "$current" == "a(ai) 0" ]] && return 0
+    [[ "$current" == "$default" ]] || return 0
+    if [[ -n "$3" ]]; then
+        ga setForeignShortcutKeys "asa(ai)" "${id[@]}" 1 4 "$3" 0 0 0 >/dev/null
+    else
+        ga setForeignShortcutKeys "asa(ai)" "${id[@]}" 0 >/dev/null
+    fi
+}
+if busctl --user status org.kde.kglobalaccel >/dev/null 2>&1; then
+    # free KWin's own Meta+arrow and Meta+Alt+arrow shortcuts first
+    set_shortcut "Window Quick Tile Left" "Quick Tile Window to the Left" ""
+    set_shortcut "Window Quick Tile Right" "Quick Tile Window to the Right" ""
+    set_shortcut "Window Quick Tile Top" "Quick Tile Window to the Top" ""
+    set_shortcut "Window Quick Tile Bottom" "Quick Tile Window to the Bottom" ""
+    set_shortcut "Switch Window Left" "Switch to Window to the Left" ""
+    set_shortcut "Switch Window Right" "Switch to Window to the Right" ""
+    set_shortcut "Switch Window Up" "Switch to Window Above" ""
+    set_shortcut "Switch Window Down" "Switch to Window Below" ""
+    set_shortcut PoloniumActivateLeft "Polonium: Activate Left" $((META | LEFT))
+    set_shortcut PoloniumActivateRight "Polonium: Activate Right" $((META | RIGHT))
+    set_shortcut PoloniumActivateAbove "Polonium: Activate Above" $((META | UP))
+    set_shortcut PoloniumActivateBelow "Polonium: Activate Below" $((META | DOWN))
+    set_shortcut PoloniumResizeLeft "Polonium: Resize Tile Left" $((META | ALT | LEFT))
+    set_shortcut PoloniumResizeRight "Polonium: Resize Tile Right" $((META | ALT | RIGHT))
+    set_shortcut PoloniumResizeUp "Polonium: Resize Tile Up" $((META | ALT | UP))
+    set_shortcut PoloniumResizeDown "Polonium: Resize Tile Down" $((META | ALT | DOWN))
+    set_shortcut PoloniumPlaceLeft "Polonium: Place Window Left" ""
+    set_shortcut PoloniumPlaceRight "Polonium: Place Window Right" ""
+    set_shortcut PoloniumPlaceAbove "Polonium: Place Window Above" ""
+    set_shortcut PoloniumPlaceBelow "Polonium: Place Window Below" ""
+else
+    warn "Couldn't reach the shortcut service; set shortcuts in System Settings > Shortcuts."
+fi
 
 # --- apply ----------------------------------------------------------------
 info "Done."

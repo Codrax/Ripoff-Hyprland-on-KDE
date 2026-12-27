@@ -67,7 +67,13 @@ After that, Polonium's settings apply as soon as you press Apply.
 `kwin_wayland --replace &` restarts KWin without logging out, but apps running
 through XWayland will close.
 
-Run the script again to update.
+Run the script again to update. It pulls and reinstalls the latest Polonium and Smooth
+Movement, rebuilds Rounded Corners if a KWin update stopped it loading, and keeps every
+setting and shortcut you changed yourself.
+
+The script sets Meta+arrows to focus (double tap to swap) and Meta+Alt+arrows to resize,
+freeing KWin's own Quick Tile and Switch Window shortcuts on those keys. Shortcuts you
+already changed stay as they are.
 
 ## Settings
 
